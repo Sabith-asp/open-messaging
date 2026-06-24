@@ -1,0 +1,4 @@
+flask
+requests
+upstash-redis
+python-dotenv
