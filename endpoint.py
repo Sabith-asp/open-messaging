@@ -101,16 +101,18 @@ def chat_ui():
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; }
   .container { width: 420px; height: 680px; background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.12); display: flex; flex-direction: column; overflow: hidden; }
-  .header { background: #075e54; color: #fff; padding: 16px 20px; display: flex; align-items: center; gap: 12px; }
-  .avatar { width: 40px; height: 40px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; }
+  .header { background: #075e54; color: #fff; padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 38px; height: 38px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 15px; flex-shrink: 0; }
+  .header-info { flex: 1; }
   .header-info h3 { font-size: 15px; }
-  .header-info span { font-size: 11px; opacity: 0.75; word-break: break-all; }
+  .header-btn { background: rgba(255,255,255,0.15); color: #fff; border: none; border-radius: 16px; padding: 6px 13px; font-size: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+  .header-btn:hover { background: rgba(255,255,255,0.28); }
   .status-bar { background: #e9f7ef; padding: 6px 16px; font-size: 12px; color: #1a7a4a; border-bottom: 1px solid #d5eeda; }
   .messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; background: #efeae2; }
   .msg { max-width: 75%; padding: 8px 12px; border-radius: 8px; font-size: 14px; line-height: 1.4; }
   .msg .time { font-size: 10px; opacity: 0.6; margin-top: 4px; text-align: right; }
-  .msg.customer { background: #fff; align-self: flex-start; border-radius: 0 8px 8px 8px; }
-  .msg.agent { background: #dcf8c6; align-self: flex-end; border-radius: 8px 0 8px 8px; }
+  .msg.customer { background: #dcf8c6; align-self: flex-end; border-radius: 8px 0 8px 8px; }
+  .msg.agent { background: #fff; align-self: flex-start; border-radius: 0 8px 8px 8px; }
   .msg.system { background: rgba(0,0,0,0.06); align-self: center; font-size: 12px; color: #555; padding: 4px 10px; border-radius: 12px; max-width: 90%; }
   .input-area { padding: 12px 16px; background: #f0f2f5; display: flex; gap: 8px; align-items: center; }
   .input-area input { flex: 1; border: none; border-radius: 24px; padding: 10px 16px; font-size: 14px; background: #fff; outline: none; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
@@ -127,8 +129,8 @@ def chat_ui():
     <div class="avatar">C</div>
     <div class="header-info">
       <h3>Customer Simulator</h3>
-      <span id="sessionLabel">Initializing...</span>
     </div>
+    <button class="header-btn" onclick="newChat()">+ New Chat</button>
   </div>
   <div class="status-bar" id="statusBar">Starting session...</div>
   <div class="messages" id="messages"></div>
@@ -138,13 +140,11 @@ def chat_ui():
   </div>
 </div>
 <script>
-  // Each tab gets its own session UUID
   let SESSION = sessionStorage.getItem("session_id");
   if (!SESSION) {
     SESSION = crypto.randomUUID();
     sessionStorage.setItem("session_id", SESSION);
   }
-  document.getElementById("sessionLabel").textContent = "Session: " + SESSION.slice(0, 8) + "...";
 
   function now() { return new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); }
 
@@ -162,6 +162,16 @@ def chat_ui():
     bar.textContent = msg;
     bar.style.color = isError ? "#c0392b" : "#1a7a4a";
     bar.style.background = isError ? "#fdecea" : "#e9f7ef";
+  }
+
+  function newChat() {
+    SESSION = crypto.randomUUID();
+    sessionStorage.setItem("session_id", SESSION);
+    lastCount = 0;
+    document.getElementById("messages").innerHTML = "";
+    addMsg("Messages sent here appear in Genesys Agent Desktop", "system");
+    setStatus("New session started — ready to chat", false);
+    document.getElementById("msgInput").focus();
   }
 
   async function sendMessage() {
@@ -202,11 +212,9 @@ def chat_ui():
     if (e.key === "Enter") sendMessage();
   });
 
-  // Show system message on load
   addMsg("Messages sent here appear in Genesys Agent Desktop", "system");
   setStatus("Ready — type a message to start", false);
 
-  // Poll for agent replies every 2s
   let lastCount = 0;
   setInterval(async () => {
     try {
@@ -310,8 +318,8 @@ def genesys_outbound():
     # Route reply back to the correct session via to.id
     session_id = payload.get("channel", {}).get("to", {}).get("id", "")
 
-    # Deduplicate
-    msg_id = payload.get("id") or payload.get("channel", {}).get("messageId") or message_text[:40]
+    # Deduplicate — scope fallback key to session to prevent cross-session false dedup
+    msg_id = payload.get("id") or payload.get("channel", {}).get("messageId") or f"{session_id}:{message_text[:40]}"
     if not is_seen(msg_id):
         mark_seen(msg_id)
         quick_replies = payload.get("quickReplies") or []
