@@ -1,0 +1,27 @@
+.wa-emoji-panel {
+  position: absolute;
+  bottom: 64px;
+  left: 8px;
+  width: 280px;
+  max-height: 260px;
+  overflow-y: auto;
+  background: var(--wa-bg-panel);
+  border-radius: 10px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  padding: 8px;
+  display: none;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+  z-index: 15;
+}
+.wa-emoji-panel.open { display: grid; }
+.wa-emoji-panel button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  padding: 4px;
+  cursor: pointer;
+  border-radius: 6px;
+  line-height: 1;
+}
+.wa-emoji-panel button:hover { background: var(--wa-bg-app); }

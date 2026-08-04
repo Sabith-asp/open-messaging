@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genesys Open Messaging</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/classic.css') }}">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="avatar">C</div>
+    <div class="header-info">
+      <h3>Customer Simulator</h3>
+    </div>
+    <a class="header-btn" href="/whatsapp" style="text-decoration:none;">WhatsApp UI</a>
+    <button class="header-btn" onclick="newChat()">+ New Chat</button>
+  </div>
+  <div class="status-bar" id="statusBar">Starting session...</div>
+  <div class="messages" id="messages"></div>
+  <div class="input-area">
+    <input type="text" id="msgInput" placeholder="Type a message..." autofocus />
+    <button id="sendBtn" onclick="sendMessage()">&#10148;</button>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/classic.js') }}"></script>
+</body>
+</html>

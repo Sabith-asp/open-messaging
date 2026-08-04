@@ -1,0 +1,100 @@
+/* Design tokens for the WhatsApp-style UI. Colors mirror the current
+   WhatsApp Web/Mobile palette (redrawn, not copied assets) so retuning
+   for org branding later only requires editing this file. */
+:root {
+  --wa-accent: #00a884;
+  --wa-accent-strong: #008f72;
+  --wa-accent-soft: #d9fdd3;
+  --wa-tick-read: #53bdeb;
+
+  --wa-bg-app: #f0f2f5;
+  --wa-bg-header: #ffffff;
+  --wa-bg-chat: #efeae2;
+  --wa-bg-bubble-in: #ffffff;
+  --wa-bg-bubble-out: #d9fdd3;
+  --wa-bg-bubble-failed: #fde2e1;
+  --wa-bg-composer: #ffffff;
+  --wa-bg-input: #ffffff;
+  --wa-bg-panel: #ffffff;
+  --wa-bg-scrim: rgba(0, 0, 0, 0.35);
+
+  --wa-text-primary: #111b21;
+  --wa-text-secondary: #667781;
+  --wa-text-on-accent: #ffffff;
+  --wa-border: #e9edef;
+  --wa-divider: #d1d7db;
+
+  --wa-radius-bubble: 7.5px;
+  --wa-radius-input: 24px;
+  --wa-radius-panel: 12px;
+  --wa-space-1: 4px;
+  --wa-space-2: 8px;
+  --wa-space-3: 12px;
+  --wa-space-4: 16px;
+  --wa-shadow-panel: 0 4px 24px rgba(0, 0, 0, 0.12);
+  --wa-shadow-bubble: 0 1px 0.5px rgba(0, 0, 0, 0.13);
+
+  --wa-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Subtle generic tileable doodle texture behind the chat thread — an
+     original low-opacity pattern (dots/waves/shapes), not a reproduction
+     of WhatsApp's actual wallpaper artwork. */
+  --wa-chat-pattern-light: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='200'%3E%3Cg%20fill='none'%20stroke='%23000000'%20stroke-opacity='0.018'%20stroke-width='1.2'%3E%3Ccircle%20cx='22'%20cy='30'%20r='5'/%3E%3Cpath%20d='M84%2018l9%200M88.5%2013.5l0%209'/%3E%3Cpath%20d='M16%20110q9%20-13%2018%200q9%2013%2018%200'/%3E%3Crect%20x='110'%20y='92'%20width='9'%20height='9'%20transform='rotate(45%20114.5%2096.5)'/%3E%3Ccircle%20cx='150'%20cy='24'%20r='2'/%3E%3Ccircle%20cx='50'%20cy='150'%20r='2'/%3E%3Cpath%20d='M140%2066q5%20-7%2010%200q-5%207%20-10%200'/%3E%3Ccircle%20cx='170'%20cy='140'%20r='4.5'/%3E%3Cpath%20d='M30%2070l7%200M33.5%2066.5l0%207'/%3E%3Cpath%20d='M160%20180q7%20-10%2014%200q-7%2010%20-14%200'/%3E%3C/g%3E%3C/svg%3E");
+  --wa-chat-pattern-dark: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='200'%3E%3Cg%20fill='none'%20stroke='%23ffffff'%20stroke-opacity='0.022'%20stroke-width='1.2'%3E%3Ccircle%20cx='22'%20cy='30'%20r='5'/%3E%3Cpath%20d='M84%2018l9%200M88.5%2013.5l0%209'/%3E%3Cpath%20d='M16%20110q9%20-13%2018%200q9%2013%2018%200'/%3E%3Crect%20x='110'%20y='92'%20width='9'%20height='9'%20transform='rotate(45%20114.5%2096.5)'/%3E%3Ccircle%20cx='150'%20cy='24'%20r='2'/%3E%3Ccircle%20cx='50'%20cy='150'%20r='2'/%3E%3Cpath%20d='M140%2066q5%20-7%2010%200q-5%207%20-10%200'/%3E%3Ccircle%20cx='170'%20cy='140'%20r='4.5'/%3E%3Cpath%20d='M30%2070l7%200M33.5%2066.5l0%207'/%3E%3Cpath%20d='M160%20180q7%20-10%2014%200q-7%2010%20-14%200'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wa-bg-app: #0b141a;
+    --wa-bg-header: #202c33;
+    --wa-bg-chat: #0b141a;
+    --wa-bg-bubble-in: #202c33;
+    --wa-bg-bubble-out: #005c4b;
+    --wa-bg-bubble-failed: #3a2323;
+    --wa-bg-composer: #202c33;
+    --wa-bg-input: #2a3942;
+    --wa-bg-panel: #111b21;
+    --wa-bg-scrim: rgba(0, 0, 0, 0.55);
+
+    --wa-text-primary: #e9edef;
+    --wa-text-secondary: #8696a0;
+    --wa-border: #222d34;
+    --wa-divider: #2a3942;
+    --wa-shadow-bubble: 0 1px 0.5px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Manual override toggle: <html data-theme="light|dark"> wins over prefers-color-scheme */
+html[data-theme="light"] {
+  --wa-bg-app: #f0f2f5;
+  --wa-bg-header: #ffffff;
+  --wa-bg-chat: #efeae2;
+  --wa-bg-bubble-in: #ffffff;
+  --wa-bg-bubble-out: #d9fdd3;
+  --wa-bg-bubble-failed: #fde2e1;
+  --wa-bg-composer: #ffffff;
+  --wa-bg-input: #ffffff;
+  --wa-bg-panel: #ffffff;
+  --wa-text-primary: #111b21;
+  --wa-text-secondary: #667781;
+  --wa-border: #e9edef;
+  --wa-divider: #d1d7db;
+  --wa-shadow-bubble: 0 1px 0.5px rgba(0, 0, 0, 0.13);
+}
+
+html[data-theme="dark"] {
+  --wa-bg-app: #0b141a;
+  --wa-bg-header: #202c33;
+  --wa-bg-chat: #0b141a;
+  --wa-bg-bubble-in: #202c33;
+  --wa-bg-bubble-out: #005c4b;
+  --wa-bg-bubble-failed: #3a2323;
+  --wa-bg-composer: #202c33;
+  --wa-bg-input: #2a3942;
+  --wa-bg-panel: #111b21;
+  --wa-text-primary: #e9edef;
+  --wa-text-secondary: #8696a0;
+  --wa-border: #222d34;
+  --wa-divider: #2a3942;
+  --wa-shadow-bubble: 0 1px 0.5px rgba(0, 0, 0, 0.4);
+}

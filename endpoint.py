@@ -3,7 +3,7 @@ import json
 import os
 import time
 import requests
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template, send_from_directory
 from datetime import datetime, timezone
 from upstash_redis import Redis
 from dotenv import load_dotenv
@@ -88,159 +88,44 @@ def mark_seen(msg_id):
 # ===============================
 # CHAT UI
 # ===============================
+# Classic UI (default, unchanged behavior) lives at "/". The WhatsApp-style
+# UI is a purely alternate presentation layer over the same /send, /messages,
+# /genesys/outbound contract below — opt-in via "/whatsapp" or "/?ui=whatsapp".
 
 @app.route("/", methods=["GET"])
 def chat_ui():
-    return '''<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Genesys Open Messaging</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; }
-  .container { width: 420px; height: 680px; background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.12); display: flex; flex-direction: column; overflow: hidden; }
-  .header { background: #075e54; color: #fff; padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
-  .avatar { width: 38px; height: 38px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 15px; flex-shrink: 0; }
-  .header-info { flex: 1; }
-  .header-info h3 { font-size: 15px; }
-  .header-btn { background: rgba(255,255,255,0.15); color: #fff; border: none; border-radius: 16px; padding: 6px 13px; font-size: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-  .header-btn:hover { background: rgba(255,255,255,0.28); }
-  .status-bar { background: #e9f7ef; padding: 6px 16px; font-size: 12px; color: #1a7a4a; border-bottom: 1px solid #d5eeda; }
-  .messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; background: #efeae2; }
-  .msg { max-width: 75%; padding: 8px 12px; border-radius: 8px; font-size: 14px; line-height: 1.4; }
-  .msg .time { font-size: 10px; opacity: 0.6; margin-top: 4px; text-align: right; }
-  .msg.customer { background: #dcf8c6; align-self: flex-end; border-radius: 8px 0 8px 8px; }
-  .msg.agent { background: #fff; align-self: flex-start; border-radius: 0 8px 8px 8px; }
-  .msg.system { background: rgba(0,0,0,0.06); align-self: center; font-size: 12px; color: #555; padding: 4px 10px; border-radius: 12px; max-width: 90%; }
-  .input-area { padding: 12px 16px; background: #f0f2f5; display: flex; gap: 8px; align-items: center; }
-  .input-area input { flex: 1; border: none; border-radius: 24px; padding: 10px 16px; font-size: 14px; background: #fff; outline: none; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-  .input-area button { width: 44px; height: 44px; border-radius: 50%; border: none; background: #075e54; color: #fff; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; }
-  .input-area button:hover { background: #128c7e; }
-  .input-area button:disabled { background: #aaa; cursor: not-allowed; }
-  .qr-btn { background: #075e54; color: #fff; border: none; border-radius: 16px; padding: 5px 13px; font-size: 12px; cursor: pointer; margin-top: 2px; }
-  .qr-btn:hover { background: #128c7e; }
-</style>
-</head>
-<body>
-<div class="container">
-  <div class="header">
-    <div class="avatar">C</div>
-    <div class="header-info">
-      <h3>Customer Simulator</h3>
-    </div>
-    <button class="header-btn" onclick="newChat()">+ New Chat</button>
-  </div>
-  <div class="status-bar" id="statusBar">Starting session...</div>
-  <div class="messages" id="messages"></div>
-  <div class="input-area">
-    <input type="text" id="msgInput" placeholder="Type a message..." autofocus />
-    <button id="sendBtn" onclick="sendMessage()">&#10148;</button>
-  </div>
-</div>
-<script>
-  let SESSION = sessionStorage.getItem("session_id");
-  if (!SESSION) {
-    SESSION = crypto.randomUUID();
-    sessionStorage.setItem("session_id", SESSION);
-  }
+    if request.args.get("ui") == "whatsapp":
+        return render_template("whatsapp.html")
+    return render_template("classic.html")
 
-  function now() { return new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); }
 
-  function addMsg(html, type) {
-    const box = document.getElementById("messages");
-    const div = document.createElement("div");
-    div.className = "msg " + type;
-    div.innerHTML = html + \'<div class="time">\' + now() + "</div>";
-    box.appendChild(div);
-    box.scrollTop = box.scrollHeight;
-  }
+@app.route("/whatsapp", methods=["GET"])
+def chat_ui_whatsapp():
+    return render_template("whatsapp.html")
 
-  function setStatus(msg, isError) {
-    const bar = document.getElementById("statusBar");
-    bar.textContent = msg;
-    bar.style.color = isError ? "#c0392b" : "#1a7a4a";
-    bar.style.background = isError ? "#fdecea" : "#e9f7ef";
-  }
 
-  function newChat() {
-    SESSION = crypto.randomUUID();
-    sessionStorage.setItem("session_id", SESSION);
-    lastCount = 0;
-    document.getElementById("messages").innerHTML = "";
-    addMsg("Messages sent here appear in Genesys Agent Desktop", "system");
-    setStatus("New session started — ready to chat", false);
-    document.getElementById("msgInput").focus();
-  }
+@app.route("/manifest.json", methods=["GET"], endpoint="manifest")
+def manifest():
+    return jsonify({
+        "name": "Feebak Support",
+        "short_name": "Feebak",
+        "start_url": "/whatsapp",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": "#0b141a",
+        "theme_color": "#008f72",
+        "icons": [
+            {"src": "/static/icons/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml"},
+            {"src": "/static/icons/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml"}
+        ]
+    }), 200, {"Content-Type": "application/manifest+json"}
 
-  async function sendMessage() {
-    const input = document.getElementById("msgInput");
-    const btn = document.getElementById("sendBtn");
-    const text = input.value.trim();
-    if (!text) return;
-    input.value = "";
-    btn.disabled = true;
-    addMsg(text, "customer");
-    setStatus("Sending to Genesys...", false);
-    try {
-      const res = await fetch("/send", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({text, session_id: SESSION})
-      });
-      const data = await res.json();
-      if (res.ok) {
-        setStatus("Delivered to Genesys ✓", false);
-      } else {
-        setStatus("Error: " + (data.error || "Failed"), true);
-        addMsg("⚠ " + (data.error || "Failed to send"), "system");
-      }
-    } catch(e) {
-      setStatus("Network error", true);
-    }
-    btn.disabled = false;
-    input.focus();
-  }
 
-  function sendQuick(text) {
-    document.getElementById("msgInput").value = text;
-    sendMessage();
-  }
-
-  document.getElementById("msgInput").addEventListener("keydown", e => {
-    if (e.key === "Enter") sendMessage();
-  });
-
-  addMsg("Messages sent here appear in Genesys Agent Desktop", "system");
-  setStatus("Ready — type a message to start", false);
-
-  let lastCount = 0;
-  setInterval(async () => {
-    try {
-      const res = await fetch("/messages?session=" + SESSION);
-      const msgs = await res.json();
-      if (msgs.length > lastCount) {
-        msgs.slice(lastCount).forEach(m => {
-          if (m.role === "agent") {
-            let html = m.text;
-            if (m.quickReplies && m.quickReplies.length > 0) {
-              html += \'<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">\' +
-                m.quickReplies.map(q =>
-                  `<button class="qr-btn" onclick="sendQuick(\'${q.title.replace(/\'/g,"\\\'")}\')"> ${q.title}</button>`
-                ).join("") + "</div>";
-            }
-            addMsg(html, "agent");
-            setStatus("Agent replied ✓", false);
-          }
-        });
-        lastCount = msgs.length;
-      }
-    } catch(e) {}
-  }, 2000);
-</script>
-</body>
-</html>'''
+@app.route("/service-worker.js", methods=["GET"])
+def service_worker():
+    # Served from the root path (not /static/...) so its default scope covers
+    # the whole app without needing a Service-Worker-Allowed header.
+    return send_from_directory("static", "service-worker.js", mimetype="application/javascript")
 
 
 # ===============================
@@ -278,7 +163,7 @@ def send_message():
     print(f"[SEND] session={session_id[:8]} text={text!r} → {r.status_code}")
 
     if r.status_code in (200, 202):
-        add_message(session_id, {"role": "customer", "text": text})
+        add_message(session_id, {"role": "customer", "text": text, "ts": time.time()})
         return jsonify({"status": "sent"}), 200
     else:
         return jsonify({"error": r.text, "status": r.status_code}), 400
@@ -326,7 +211,8 @@ def genesys_outbound():
         add_message(session_id, {
             "role": "agent",
             "text": message_text,
-            "quickReplies": quick_replies
+            "quickReplies": quick_replies,
+            "ts": time.time()
         })
         print(f"[AGENT] session={session_id[:8] if session_id else '?'} text={message_text!r}")
 

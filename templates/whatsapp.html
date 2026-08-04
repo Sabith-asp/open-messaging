@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>Feebak Support</title>
+<meta name="theme-color" content="#008f72">
+<link rel="manifest" href="{{ url_for('manifest') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.svg') }}">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/whatsapp/layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/whatsapp/bubbles.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/whatsapp/composer.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/whatsapp/animations.css') }}">
+</head>
+<body class="wa-body">
+<div class="wa-viewport">
+  <div class="wa-app" id="waApp">
+
+    <div class="wa-header">
+      <button class="wa-header__back" id="backBtn" aria-label="Back" title="Back to Classic UI">&#8249;</button>
+      <div class="wa-avatar" id="headerAvatar"><img src="{{ url_for('static', filename='icons/feebak-mark.svg') }}" alt="Feebak"></div>
+      <div class="wa-header__info" id="headerInfo">
+        <div class="wa-header__name">Feebak Support</div>
+        <div class="wa-header__status" id="headerStatus"><span id="headerStatusText">online</span></div>
+      </div>
+      <div class="wa-header__actions">
+        <button class="wa-icon-btn" id="menuBtn" aria-label="More options" title="More options">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+        </button>
+      </div>
+      <div class="wa-menu" id="waMenu">
+        <button id="searchBtn">Search</button>
+        <button id="menuNewChat">New chat</button>
+        <button id="menuTheme">Toggle theme</button>
+        <a class="wa-classic-link" href="/" style="padding:10px 12px;display:block;">Switch to Classic UI</a>
+      </div>
+    </div>
+
+    <div class="wa-messages" id="messages" role="log" aria-live="polite">
+      <div class="wa-typing" id="typingIndicator">
+        <span class="wa-typing__dot"></span><span class="wa-typing__dot"></span><span class="wa-typing__dot"></span>
+      </div>
+    </div>
+
+    <div class="wa-composer">
+      <button class="wa-icon-btn" id="emojiBtn" aria-label="Emoji" title="Emoji">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm-3.5-9a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm7 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zM12 17.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
+      </button>
+      <div class="wa-emoji-panel" id="emojiPanel"></div>
+      <div class="wa-composer__field">
+        <textarea class="wa-composer__textarea" id="msgInput" rows="1" placeholder="Message" autofocus></textarea>
+        <button class="wa-icon-btn wa-attach-disabled" id="attachBtn" aria-label="Attach (coming soon)" title="Attachments — coming soon">
+          <svg viewBox="0 0 24 24"><path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6z"/></svg>
+        </button>
+        <button class="wa-icon-btn wa-attach-disabled" id="cameraBtn" aria-label="Camera (coming soon)" title="Camera — coming soon">
+          <svg viewBox="0 0 24 24"><path d="M9 3l-1.8 2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+        </button>
+      </div>
+      <button class="wa-icon-btn wa-attach-disabled wa-mic-btn" id="micBtn" aria-label="Voice message (coming soon)" title="Voice message — coming soon">
+        <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12z"/></svg>
+      </button>
+      <button class="wa-send-btn" id="sendBtn" aria-label="Send message">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/whatsapp/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/whatsapp/theme.js') }}"></script>
+<script src="{{ url_for('static', filename='js/whatsapp/emoji-picker.js') }}"></script>
+<script src="{{ url_for('static', filename='js/whatsapp/message-bubble.js') }}"></script>
+<script src="{{ url_for('static', filename='js/whatsapp/message-list.js') }}"></script>
+<script src="{{ url_for('static', filename='js/whatsapp/composer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/whatsapp/chat-header.js') }}"></script>
+<script src="{{ url_for('static', filename='js/whatsapp/store.js') }}"></script>
+<script src="{{ url_for('static', filename='js/whatsapp/app.js') }}"></script>
+</body>
+</html>

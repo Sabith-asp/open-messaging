@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 69.68 69.68">
+  <defs>
+    <style>
+      .cls-1 { fill: url(#linear-gradient); }
+      .cls-2 { fill: #fff; }
+      .cls-3 { fill: #4d4d4d; }
+    </style>
+    <linearGradient id="linear-gradient" x1="0.504" y1="1.956" x2="0.504" y2="-0.187" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#db1aff"/>
+      <stop offset="1" stop-color="#2da9ff"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(-15.775 -126.69)">
+    <g transform="translate(-5.652 -3.97)">
+      <g transform="translate(0 0)">
+        <g transform="translate(572.673 -899.305)">
+          <path class="cls-1" d="M1791.24,2503.418a34.84,34.84,0,1,0,1.248.037q-.625-.029-1.249-.037Zm-.31,11.727A22.567,22.567,0,0,1,1810,2526.434q.152.287.3.578a22.365,22.365,0,0,1-11.348,31.6l-8.1,14.425v-12.742a22.577,22.577,0,1,1,.086-45.146Z" transform="translate(-2307.291 -1473.451)"/>
+          <path class="cls-2" d="M-517.347,1041.716a22.579,22.579,0,0,0-10.756,3.018,22.578,22.578,0,0,0-8.265,30.843,22.579,22.579,0,0,0,19.953,11.28V1099.6l8.1-14.423a22.587,22.587,0,0,0,2.789-1.336A22.578,22.578,0,0,0-497.26,1053a22.578,22.578,0,0,0-20.087-11.283Z"/>
+          <g>
+            <circle class="cls-3" cx="2.643" cy="2.643" r="2.643" transform="translate(-527.912 1062.138)"/>
+            <circle class="cls-3" cx="2.643" cy="2.643" r="2.643" transform="translate(-518.661 1062.138)"/>
+            <circle class="cls-3" cx="2.643" cy="2.643" r="2.643" transform="translate(-509.408 1062.138)"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

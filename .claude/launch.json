@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "open-messaging",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["endpoint.py"],
+      "port": 5001
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+.wa-row {
+  display: flex;
+  max-width: 100%;
+}
+.wa-row.in { justify-content: flex-start; }
+.wa-row.out { justify-content: flex-end; }
+
+.wa-bubble {
+  max-width: 78%;
+  padding: 6px 9px 8px 9px;
+  border-radius: 9px;
+  box-shadow: var(--wa-shadow-bubble);
+  position: relative;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  font-size: 14.3px;
+  line-height: 1.35;
+}
+
+.wa-row.in .wa-bubble {
+  background: var(--wa-bg-bubble-in);
+  color: var(--wa-text-primary);
+}
+.wa-row.out .wa-bubble {
+  background: var(--wa-bg-bubble-out);
+  color: var(--wa-text-primary);
+}
+.wa-row.out .wa-bubble.failed {
+  background: var(--wa-bg-bubble-failed);
+}
+
+.wa-bubble__text { padding-right: 4px; }
+
+.wa-bubble__meta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 3px;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--wa-text-secondary);
+  float: right;
+  clear: both;
+  padding-left: 8px;
+}
+
+.wa-tick {
+  width: 15px;
+  height: 11px;
+  display: inline-block;
+}
+.wa-tick.read { color: var(--wa-tick-read); }
+.wa-tick svg { width: 100%; height: 100%; fill: currentColor; }
+
+.wa-bubble__failed-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: #d84c4c;
+}
+.wa-retry-btn {
+  background: none;
+  border: 1px solid currentColor;
+  color: inherit;
+  border-radius: 12px;
+  padding: 2px 9px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.wa-retry-btn:hover { background: rgba(216, 76, 76, 0.1); }
+
+.wa-quick-replies {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.wa-qr-btn {
+  background: var(--wa-bg-panel);
+  border: 1px solid var(--wa-accent);
+  color: var(--wa-accent);
+  border-radius: 16px;
+  padding: 6px 13px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.wa-qr-btn:hover { background: var(--wa-accent); color: #fff; }
+
+/* Typing dots */
+.wa-typing__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--wa-text-secondary);
+  animation: wa-typing-bounce 1.2s infinite ease-in-out;
+}
+.wa-typing__dot:nth-child(2) { animation-delay: 0.15s; }
+.wa-typing__dot:nth-child(3) { animation-delay: 0.3s; }
