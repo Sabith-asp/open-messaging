@@ -222,6 +222,7 @@ html[data-theme="dark"] .wa-messages { background-image: var(--wa-chat-pattern-d
   display: flex;
   align-items: center;
   background: var(--wa-bg-input);
+  border: 1px solid var(--wa-divider);
   border-radius: var(--wa-radius-input);
   padding: 4px 4px 4px 14px;
   min-height: 46px;

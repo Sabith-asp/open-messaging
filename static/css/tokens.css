@@ -14,7 +14,7 @@
   --wa-bg-bubble-out: #d9fdd3;
   --wa-bg-bubble-failed: #fde2e1;
   --wa-bg-composer: #ffffff;
-  --wa-bg-input: #ffffff;
+  --wa-bg-input: #f0f2f5;
   --wa-bg-panel: #ffffff;
   --wa-bg-scrim: rgba(0, 0, 0, 0.35);
 
@@ -52,7 +52,7 @@
     --wa-bg-bubble-out: #005c4b;
     --wa-bg-bubble-failed: #3a2323;
     --wa-bg-composer: #202c33;
-    --wa-bg-input: #2a3942;
+    --wa-bg-input: #35424b;
     --wa-bg-panel: #111b21;
     --wa-bg-scrim: rgba(0, 0, 0, 0.55);
 
@@ -73,7 +73,7 @@ html[data-theme="light"] {
   --wa-bg-bubble-out: #d9fdd3;
   --wa-bg-bubble-failed: #fde2e1;
   --wa-bg-composer: #ffffff;
-  --wa-bg-input: #ffffff;
+  --wa-bg-input: #f0f2f5;
   --wa-bg-panel: #ffffff;
   --wa-text-primary: #111b21;
   --wa-text-secondary: #667781;
@@ -90,7 +90,7 @@ html[data-theme="dark"] {
   --wa-bg-bubble-out: #005c4b;
   --wa-bg-bubble-failed: #3a2323;
   --wa-bg-composer: #202c33;
-  --wa-bg-input: #2a3942;
+  --wa-bg-input: #35424b;
   --wa-bg-panel: #111b21;
   --wa-text-primary: #e9edef;
   --wa-text-secondary: #8696a0;
