@@ -118,7 +118,7 @@ body.wa-body {
 }
 .wa-icon-btn:hover { background: var(--wa-border); }
 .wa-icon-btn:active { transform: scale(0.9); }
-.wa-icon-btn svg { width: 20px; height: 20px; }
+.wa-icon-btn svg { width: 20px; height: 20px; fill: currentColor; }
 
 /* ---------- Menu dropdown ---------- */
 .wa-menu {
@@ -266,7 +266,7 @@ html[data-theme="dark"] .wa-messages { background-image: var(--wa-chat-pattern-d
 .wa-send-btn:hover, .wa-mic-btn:hover { background: var(--wa-accent-strong); }
 .wa-send-btn:active, .wa-mic-btn:active { transform: scale(0.9); }
 .wa-send-btn:disabled { background: var(--wa-divider); cursor: not-allowed; }
-.wa-send-btn svg, .wa-mic-btn svg { width: 22px; height: 22px; }
+.wa-send-btn svg, .wa-mic-btn svg { width: 22px; height: 22px; fill: currentColor; }
 .wa-mic-btn.wa-attach-disabled { opacity: 1; }
 .wa-mic-btn.wa-attach-disabled::after { bottom: 52px; }
 

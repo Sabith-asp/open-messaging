@@ -2,8 +2,8 @@
    WhatsApp Web/Mobile palette (redrawn, not copied assets) so retuning
    for org branding later only requires editing this file. */
 :root {
-  --wa-accent: #00a884;
-  --wa-accent-strong: #008f72;
+  --wa-accent: #25d366;
+  --wa-accent-strong: #1fb855;
   --wa-accent-soft: #d9fdd3;
   --wa-tick-read: #53bdeb;
 
